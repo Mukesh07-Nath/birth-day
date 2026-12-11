@@ -1,0 +1,584 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.birthday-page {
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    #fff0f5,
+    #f5e6ff,
+    #ffe4ec
+  );
+  color: #713b68;
+}
+
+
+/* Gift celebration */
+
+.celebration {
+  position: absolute;
+  inset: -100px -80px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.floating-heart {
+  position: absolute;
+  left: calc(50% + var(--x));
+  bottom: 40px;
+  font-size: 28px;
+  opacity: 0;
+  animation: heartFloat 2.5s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.2s);
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-220px) scale(1.3) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* Chocolates falling */
+
+.falling-chocolate {
+  position: absolute;
+  left: calc(50% + var(--x));
+  top: 10px;
+  font-size: 32px;
+  opacity: 0;
+  animation: chocolateFall 2s ease-in infinite;
+  animation-delay: calc(var(--i) * 0.3s);
+}
+
+@keyframes chocolateFall {
+  0% {
+    transform: translateY(-40px) rotate(0deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(230px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Sparkles */
+
+.gift-sparkle {
+  position: absolute;
+  top: 15px;
+  left: 20%;
+  font-size: 35px;
+  animation: sparkle 1s ease-in-out infinite alternate;
+}
+
+.sparkle-two {
+  left: 75%;
+  top: 90px;
+  animation-delay: 0.5s;
+}
+
+@keyframes sparkle {
+  from {
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: scale(1.4) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+/* Birthday letter */
+
+.gift-letter {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 500px);
+  margin: 30px auto;
+  padding: 30px;
+  background: linear-gradient(145deg, #fff, #fff0f7);
+  border: 1px solid #ffc5df;
+  border-radius: 25px;
+  box-shadow: 0 12px 35px #c86b9b44;
+  animation: letterReveal 1s ease both;
+  line-height: 1.9;
+}
+
+.gift-letter h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: #d94d91;
+  margin-bottom: 15px;
+}
+
+.gift-letter p {
+  color: #805f7e;
+  font-size: 14px;
+}
+
+.letter-signature {
+  margin-top: 20px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #d94d91;
+}
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* Balloons */
+
+.balloon-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 35px;
+  height: 45px;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: floatBalloon 5s linear infinite;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: 17px;
+  height: 45px;
+  border-left: 1px solid #c58cae;
+}
+
+@keyframes floatBalloon {
+  0% {
+    transform: translateY(0) rotate(-10deg);
+    bottom: -100px;
+  }
+  50% {
+    transform: translateY(-50vh) rotate(10deg);
+  }
+  100% {
+    transform: translateY(-110vh) rotate(-10deg);
+    bottom: 100%;
+  }
+}
+
+/* Music button */
+
+.music-button {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  z-index: 5;
+  padding: 12px 20px;
+  border-radius: 30px;
+  border: none;
+  background: white;
+  color: #bd4d87;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 20px #d99cbd55;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 110px 20px 65px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.top-caption {
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #b45b91;
+}
+
+.birthday-title {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(55px, 9vw, 105px);
+  margin-top: 20px;
+  color: #d94d91;
+  text-shadow: 2px 5px 15px #e9a4cb77;
+}
+
+.birthday-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(25px, 5vw, 42px);
+  color: #88518b;
+  margin-top: 5px;
+}
+
+.birthday-subtitle {
+  max-width: 550px;
+  line-height: 1.8;
+  margin-top: 18px;
+  color: #805f7e;
+}
+
+/* Gift box */
+
+.gift-area {
+  height: 230px;
+  width: 300px;
+  position: relative;
+  margin-top: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gift {
+  position: relative;
+  cursor: pointer;
+  width: 150px;
+  height: 135px;
+  animation: giftBounce 2s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes giftBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.gift-box {
+  position: absolute;
+  bottom: 0;
+  width: 150px;
+  height: 105px;
+  background: linear-gradient(135deg, #ff8db4, #e94e92);
+  border-radius: 8px;
+  box-shadow: 0 15px 25px #bd629255;
+}
+
+.gift-ribbon {
+  position: absolute;
+  height: 100%;
+  width: 23px;
+  background: #ffe2a9;
+  left: 64px;
+}
+
+.gift-ribbon-horizontal {
+  position: absolute;
+  width: 100%;
+  height: 18px;
+  top: 42px;
+  background: #ffe2a9;
+}
+
+.gift-lid {
+  position: absolute;
+  width: 165px;
+  height: 30px;
+  background: #f75d9e;
+  left: -7px;
+  top: 3px;
+  border-radius: 8px;
+  z-index: 3;
+  transition: transform 0.7s ease;
+}
+
+.gift-bow {
+  position: absolute;
+  font-size: 45px;
+  top: -35px;
+  left: 60px;
+}
+
+.gift-open .gift-lid {
+  transform: translateY(-65px) rotate(-15deg);
+}
+
+.gift-message {
+  position: absolute;
+  top: -40px;
+  width: 280px;
+  color: #d94d91;
+  font-weight: 600;
+  animation: messagePop 0.6s ease;
+}
+
+@keyframes messagePop {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Arrow */
+
+.arrow {
+  position: absolute;
+  left: -100px;
+  top: 85px;
+  font-size: 45px;
+  z-index: 4;
+  animation: arrowHit 4s ease-in-out infinite;
+}
+
+@keyframes arrowHit {
+  0%, 15% {
+    left: -100px;
+    opacity: 0;
+    transform: rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  50% {
+    left: 100px;
+    opacity: 1;
+    transform: rotate(0deg) scale(1.1);
+  }
+  55%, 70% {
+    left: 100px;
+    transform: rotate(-15deg) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    left: -100px;
+    opacity: 0;
+  }
+}
+
+.gift-hint {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #a65e91;
+}
+
+/* Buttons */
+
+.surprise-button {
+  margin-top: 30px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #ec6ca7, #a56de2);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #bd75b655;
+  transition: 0.3s;
+}
+
+.surprise-button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 25px #bd75b677;
+}
+
+.surprise-message {
+  margin-top: 30px;
+  max-width: 500px;
+  padding: 25px;
+  border-radius: 20px;
+  background: #ffffffaa;
+  box-shadow: 0 8px 25px #d8a4c455;
+  animation: messagePop 0.6s ease;
+  line-height: 1.8;
+}
+
+.surprise-message h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+.surprise-emojis {
+  margin-top: 15px;
+  font-size: 28px;
+}
+
+/* Birthday message */
+
+.message-section,
+.gallery-section {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 75px 25px;
+}
+
+.message-section h2,
+.gallery-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(27px, 5vw, 38px);
+  color: #b34e89;
+}
+
+.message-card {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 35px;
+  background: #ffffffbb;
+  border: 1px solid #ffffff;
+  border-radius: 25px;
+  line-height: 2;
+  box-shadow: 0 10px 30px #ce9abb44;
+}
+
+.signature {
+  margin-top: 20px;
+  font-family: 'Great Vibes', cursive;
+  font-size: 35px;
+  color: #dc5796;
+}
+
+/* Photo gallery */
+
+.section-subtitle {
+  margin-top: 12px;
+  color: #99738f;
+}
+
+.photo-grid {
+  max-width: 1000px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.photo-placeholder {
+  height: 220px;
+  border: 2px dashed #d78db8;
+  border-radius: 20px;
+  background: #ffffff80;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  color: #b35c91;
+  transition: 0.3s;
+}
+
+.photo-placeholder:hover {
+  transform: translateY(-8px);
+  background: #fff;
+}
+
+.photo-placeholder span {
+  font-size: 45px;
+}
+
+/* Video gallery */
+
+.video-grid {
+  max-width: 950px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.video-placeholder {
+  aspect-ratio: 16 / 9;
+  border: 2px dashed #c18cdb;
+  border-radius: 20px;
+  background: #ffffff99;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: #a05cb9;
+}
+
+.video-placeholder span {
+  font-size: 40px;
+}
+
+/* Footer */
+
+.birthday-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 45px 20px;
+  background: #ffffff66;
+  color: #b34e89;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+}
+
+.birthday-footer p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .video-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-placeholder {
+    height: 160px;
+  }
+
+  .music-button {
+    top: 12px;
+    right: 12px;
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 100px;
+  }
+}

@@ -1,0 +1,1565 @@
+
+  /* ==============================
+    GENERAL STYLES
+  ============================== */
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  .birthday-page {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+
+.wish-name-input {
+  width: 100%;
+  padding: 15px 18px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255, 143, 171, 0.4);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wish-name-input:focus {
+  border-color: #ff8fab;
+  box-shadow: 0 0 8px rgba(255, 143, 171, 0.3);
+}
+
+.wish-name-input::placeholder {
+  color: #999;
+}
+
+.wish-name-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* Center Make a Wish Page */
+.wish-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 20px 40px;
+}
+
+/* Keep wish card above floating hearts */
+.wish-card {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+}
+
+/* Floating Hearts Background */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -60px;
+  opacity: 0;
+  animation: floatingHeartUp linear infinite;
+  filter: drop-shadow(0 0 5px rgba(255, 143, 171, 0.4));
+}
+
+@keyframes floatingHeartUp {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.8;
+  }
+
+  80% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+.birthday-action-buttons {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 25px;
+}
+
+.birthday-action-buttons button {
+  min-width: 190px;
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .birthday-action-buttons {
+    gap: 10px;
+  }
+
+  .birthday-action-buttons button {
+    min-width: 140px;
+    font-size: 13px;
+  }
+}
+
+
+/* Keep page content above hearts */
+.wish-back-button,
+.wish-stars {
+  position: relative;
+  z-index: 2;
+}
+
+  /* ==============================
+    HERO SECTION
+  ============================== */
+
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    padding: 60px 20px;
+    overflow: visible;
+    z-index: 1;
+  }
+
+  .top-caption {
+    color: #e84375;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .birthday-title {
+    font-size: clamp(38px, 7vw, 65px);
+    color: #e84375;
+    margin: 15px 0;
+  }
+
+  .birthday-name {
+    font-size: clamp(25px, 5vw, 38px);
+    color: #ff75a5;
+    margin: 5px 0 15px;
+  }
+
+  .birthday-subtitle {
+    max-width: 600px;
+    line-height: 1.8;
+    color: #75445a;
+    font-size: 16px;
+  }
+
+  /* ==============================
+    MUSIC BUTTON
+  ============================== */
+
+  .music-button {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 30px;
+    background: #ff75a5;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #ff75a555;
+  }
+
+  /* ==============================
+    BALLOONS
+  ============================== */
+
+  .balloon-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .balloon {
+    position: absolute;
+    bottom: -120px;
+    width: 42px;
+    height: 55px;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: balloonFloat 12s linear infinite;
+  }
+
+  /* ==================================
+   SCROLL REVEAL ANIMATIONS
+================================== */
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.show {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+
+/* =====================================
+   FULL SCREEN PHOTO PREVIEW
+===================================== */
+
+.gallery-photo {
+  cursor: zoom-in;
+}
+
+.photo-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 20px 20px;
+  background: rgba(15, 8, 20, 0.94);
+  backdrop-filter: blur(10px);
+  animation: photoFadeIn 0.3s ease;
+}
+
+.photo-preview-image {
+  display: block;
+  max-width: 95%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 10px 45px rgba(0, 0, 0, 0.4);
+  animation: photoZoomIn 0.35s ease;
+}
+
+.photo-preview-close {
+  position: absolute;
+  top: 18px;
+  right: 25px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.photo-preview-close:hover {
+  background: #ff8fab;
+  transform: rotate(90deg);
+}
+
+@keyframes photoFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes photoZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile photo preview */
+
+@media (max-width: 600px) {
+  .photo-preview-overlay {
+    padding: 65px 10px 15px;
+  }
+
+  .photo-preview-image {
+    max-width: 100%;
+    max-height: 82vh;
+    border-radius: 10px;
+  }
+
+  .photo-preview-close {
+    top: 12px;
+    right: 14px;
+  }
+}
+
+
+/* Enter from left */
+.from-left {
+  opacity: 0;
+  transform: translateX(-100px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Enter from right */
+.from-right {
+  opacity: 0;
+  transform: translateX(100px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.from-left.show,
+.from-right.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Photo styling */
+.gallery-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit:inherit;
+  border-radius: 18px;
+  transition: transform 0.4s ease;
+}
+
+.gallery-photo:hover {
+  transform: scale(1.06);
+}
+
+/* ==================================
+   RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 768px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 0 12px;
+  }
+
+  .gallery-section {
+    padding: 45px 15px;
+  }
+
+  .gallery-section h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    text-align: center;
+  }
+
+  .section-subtitle {
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .photo-placeholder {
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+  }
+
+  /* Smaller movement on mobile */
+  .from-left {
+    transform: translateX(-45px);
+  }
+
+  .from-right {
+    transform: translateX(45px);
+  }
+}
+
+@media (max-width: 420px) {
+  .photo-grid {
+    gap: 9px;
+  }
+
+  .photo-placeholder,
+  .gallery-photo {
+    border-radius: 12px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .from-left,
+  .from-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+  .balloon::after {
+    content: "";
+    position: absolute;
+    height: 35px;
+    width: 1px;
+    background: #d89bb0;
+    top: 54px;
+    left: 50%;
+  }
+
+  @keyframes balloonFloat {
+    from {
+      transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+      transform: translateY(-120vh) rotate(15deg);
+    }
+  }
+
+  /* ==============================
+    GIFT AREA
+  ============================== */
+
+  .gift-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    gap: 35px;
+    margin: 70px auto 25px;
+    position: relative;
+    overflow: visible;
+  }
+
+  /* Gift box */
+
+  .gift {
+    position: relative;
+    width: 130px;
+    height: 125px;
+    cursor: pointer;
+    flex-shrink: 0;
+    z-index: 2;
+    transition: transform 0.3s ease;
+    outline-offset: 8px;
+  }
+
+  .gift:hover {
+    transform: scale(1.08);
+  }
+
+  .gift-box {
+    position: absolute;
+    bottom: 0;
+    width: 130px;
+    height: 85px;
+    background: linear-gradient(135deg, #ff5d91, #ff8fab);
+    border-radius: 8px;
+    box-shadow: 0 12px 25px #ff8fab66;
+  }
+
+  .gift-ribbon {
+    position: absolute;
+    width: 20px;
+    height: 100%;
+    background: #fff0f5;
+    left: 55px;
+  }
+
+  .gift-ribbon-horizontal {
+    position: absolute;
+    width: 100%;
+    height: 15px;
+    background: #fff0f5;
+    top: 30px;
+  }
+
+  .gift-lid {
+    position: absolute;
+    top: 25px;
+    left: -7px;
+    width: 144px;
+    height: 25px;
+    background: #e84375;
+    border-radius: 8px;
+    z-index: 3;
+    transition: transform 0.7s ease;
+  }
+
+  .gift-bow {
+    position: absolute;
+    top: -35px;
+    left: 52px;
+    font-size: 38px;
+  }
+
+  /* Gift opening */
+
+  .gift-open .gift-lid {
+    transform: translateY(-55px) rotate(-20deg);
+  }
+
+
+/* =================================
+   PHOTO GALLERY SCROLL ANIMATION
+================================= */
+
+.photo-reveal {
+  opacity: 0;
+  transform: translateX(-100px);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-reveal.photos-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Individual photos appear one by one */
+
+.photo-reveal .photo-placeholder {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-reveal.photos-visible .photo-placeholder {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Hover effect */
+
+.photo-placeholder:hover {
+  transform: translateY(-7px) scale(1.03);
+}
+
+/* Mobile adjustment */
+
+@media (max-width: 600px) {
+  .photo-reveal {
+    transform: translateX(-50px);
+  }
+
+  .photo-reveal .photo-placeholder {
+    transform: translateX(-35px);
+  }
+}
+
+
+/* =================================
+   BIRTHDAY HOME ACTION BUTTONS
+================================= */
+
+
+.birthday-action-buttons {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 15px !important;
+  width: 100%;
+  max-width: 600px;
+  margin: 25px auto;
+}
+
+.birthday-action-buttons .surprise-button,
+.birthday-action-buttons .make-wish-button {
+  display: inline-flex !important;
+  flex: 1 1 0;
+  width: auto !important;
+  min-width: 0;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .birthday-action-buttons {
+    gap: 8px !important;
+  }
+
+  .birthday-action-buttons button {
+    font-size: 12px;
+    padding: 12px 8px;
+  }
+}
+
+.photo-placeholder {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ffe4ed;
+  aspect-ratio: 1 / 1;
+}
+
+.gallery-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: transform 0.4s ease;
+}
+
+.gallery-photo:hover {
+  transform: scale(1.06);
+}
+
+.make-wish-button {
+  padding: 14px 28px;
+  border: 2px solid #e84375;
+  border-radius: 30px;
+  background: #fff0f6;
+  color: #e84375;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 6px 18px #ff75a533;
+  transition: all 0.3s ease;
+}
+
+.make-wish-button:hover {
+  background: #e84375;
+  color: white;
+  transform: translateY(-4px);
+}
+
+/* =================================
+   MAKE A WISH PAGE
+================================= */
+
+.wish-page {
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #fff0f6,
+    #ffe0ed,
+    #f8e5ff,
+    #fff4f8
+  );
+  display: flex;
+  flex-direction: column;
+}
+
+.wish-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.wish-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wish-star {
+  position: absolute;
+  bottom: -40px;
+  font-size: 25px;
+  opacity: 0.6;
+  animation: wishStarFloat 9s linear infinite;
+}
+
+@keyframes wishStarFloat {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.7;
+  }
+
+  to {
+    transform: translateY(-110vh) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+.wish-back-button {
+  position: relative;
+  z-index: 3;
+  align-self: flex-start;
+  margin: 25px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #ffffffcc;
+  color: #e84375;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #e8437522;
+}
+
+.wish-back-button:hover {
+  background: white;
+}
+
+
+
+.wish-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 40px 35px;
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #fff0f6
+  );
+  border: 2px solid #ffb6d0;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px #e8437530;
+  animation: wishCardAppear 0.8s ease both;
+}
+
+@keyframes wishCardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wish-decoration {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.wish-icon {
+  font-size: 55px;
+  margin-bottom: 10px;
+  animation: wishIconFloat 2s infinite ease-in-out;
+}
+
+@keyframes wishIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.wish-card h1 {
+  color: #e84375;
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.wish-subtitle {
+  color: #89576d;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 15px 0 25px;
+}
+
+.wish-card form {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.wish-card label {
+  color: #a52b5c;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.wish-card textarea {
+  width: 100%;
+  min-height: 150px;
+  padding: 17px;
+  resize: vertical;
+  border: 2px solid #ffc1d7;
+  border-radius: 16px;
+  background: #fffafd;
+  color: #71334e;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  outline: none;
+  transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wish-card textarea:focus {
+  border-color: #e84375;
+  box-shadow: 0 0 12px #ff75a544;
+}
+
+.wish-privacy {
+  color: #986c7e;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 12px 0 18px;
+}
+
+.wish-error {
+  color: #c62850;
+  font-size: 14px;
+  margin: 0 0 15px;
+}
+
+.wish-submit-button {
+  padding: 15px 20px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(
+    135deg,
+    #ff75a5,
+    #e84375
+  );
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 7px 20px #e8437544;
+  transition: transform 0.3s ease;
+}
+
+.wish-submit-button:hover:not(:disabled) {
+  transform: translateY(-4px);
+}
+
+.wish-submit-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.wish-footer {
+  margin-top: 25px;
+  color: #e84375;
+  font-weight: bold;
+}
+
+/* =================================
+   WISH SUCCESS POPUP
+================================= */
+
+.wish-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #2d0c1ebf;
+  backdrop-filter: blur(9px);
+  animation: giftOverlayIn 0.35s ease;
+}
+
+.wish-success-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 40px 30px;
+  border: 3px solid #ff9fbd;
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    #fffafd,
+    #ffe0ed,
+    #fff0f6
+  );
+  text-align: center;
+  box-shadow: 0 20px 70px #ff508a55;
+  animation: giftCardIn 0.6s ease;
+}
+
+.wish-success-icon {
+  font-size: 60px;
+  animation: wishIconFloat 2s infinite ease-in-out;
+}
+
+.wish-success-card h2 {
+  color: #e84375;
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+.wish-success-card p {
+  color: #71334e;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.wish-success-hearts {
+  font-size: 28px;
+  margin: 20px;
+}
+
+.wish-success-card button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #e84375;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.wish-success-card button:hover {
+  background: #c92f62;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+  .birthday-action-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .birthday-action-buttons button {
+    width: min(100%, 290px);
+  }
+
+  .wish-content {
+    padding: 20px 15px 40px;
+  }
+
+  .wish-card {
+    padding: 32px 20px;
+    border-radius: 24px;
+  }
+
+  .wish-card h1 {
+    font-size: 29px;
+  }
+
+  .wish-back-button {
+    margin: 18px 15px;
+  }
+
+  .wish-success-card {
+    padding: 32px 20px;
+  }
+}
+
+
+/* Accessibility: respect reduced motion settings */
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-reveal,
+  .photo-reveal .photo-placeholder {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* Gift keyboard accessibility */
+.gift:focus-visible {
+  outline: 3px solid #e84375;
+  outline-offset: 8px;
+}
+
+/* Ensure the popup stays above every page element */
+.gift-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.gift-modal-card {
+  width: 100%;
+  max-width: 460px;
+  max-height: none;
+overflow: visible;
+  margin: auto;
+  box-sizing: border-box;
+}
+.gift-modal-card {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.gift-modal-card::-webkit-scrollbar {
+  display: none;
+}
+
+.gift-modal-close {
+  z-index: 2;
+}
+
+/* Prevent horizontal overflow on small screens */
+@media (max-width: 600px) {
+  .gift-modal-overlay {
+    padding: 15px;
+  }
+
+  .gift-modal-card {
+    max-width: 400px;
+  }
+}
+
+  /* ==============================
+    GIFT MESSAGE CARD
+  ============================== */
+
+  /* .gift-message {
+    display: block;
+    position: relative;
+    width: min(90%, 420px);
+    margin: 10px auto 20px;
+    padding: 30px 25px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+      135deg,
+      #fffafd,
+      #ffe0ec
+    );
+
+    border: 2px solid #ff9fbd;
+    border-radius: 24px;
+
+    box-shadow:
+      0 12px 35px rgba(255, 80, 140, 0.25),
+      0 0 20px rgba(255, 143, 171, 0.15);
+
+    text-align: center;
+    color: #80304f;
+
+    z-index: 10;
+    overflow: visible;
+
+    animation: messagePop 0.7s ease both;
+  } */
+
+  .gift-message h2 {
+    color: #e84375;
+    font-size: 25px;
+    line-height: 1.4;
+    margin: 10px 0 18px;
+  }
+
+  .gift-message p {
+    color: #71334e;
+    font-size: 16px;
+    line-height: 1.9;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  .gift-message h3 {
+    color: #e84375;
+    margin-top: 20px;
+    font-size: 21px;
+  }
+
+  .message-sparkles {
+    font-size: 27px;
+    margin-bottom: 12px;
+  }
+
+  .floating-hearts {
+    font-size: 25px;
+    margin-top: 15px;
+    animation: heartFloat 2s infinite ease-in-out;
+  }
+
+  @keyframes messagePop {
+    from {
+      opacity: 0;
+      transform: translateY(25px) scale(0.9);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes heartFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  .gift-hint {
+    text-align: center;
+    margin: 15px auto 30px;
+    padding: 0 15px;
+    color: #a52b5c;
+    font-size: 15px;
+  }
+
+  /* ==============================
+    SURPRISE BUTTON
+  ============================== */
+
+  .surprise-button {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff5d91, #e84375);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 18px #ff75a555;
+    transition: transform 0.3s ease;
+  }
+
+  .surprise-button:hover {
+    transform: translateY(-4px);
+  }
+
+  .surprise-message {
+    max-width: 450px;
+    width: 90%;
+    margin: 30px auto;
+    padding: 25px;
+    background: #fff0f6;
+    border: 1px solid #ffb6d0;
+    border-radius: 20px;
+    color: #80304f;
+    line-height: 1.8;
+    animation: messagePop 0.7s ease;
+  }
+
+  .surprise-emojis {
+    font-size: 28px;
+    margin-top: 15px;
+  }
+
+  /* ==============================
+    BIRTHDAY MESSAGE
+  ============================== */
+
+  .message-section {
+    position: relative;
+    z-index: 1;
+    padding: 50px 20px;
+    text-align: center;
+  }
+
+  .message-section h2,
+  .gallery-section h2 {
+    color: #e84375;
+    font-size: 28px;
+  }
+
+  .message-card {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 35px;
+    border-radius: 22px;
+    background: #fff0f6;
+    color: #71334e;
+    line-height: 2;
+    box-shadow: 0 8px 25px #ff75a522;
+  }
+
+  .signature {
+    margin-top: 20px;
+    color: #e84375;
+    font-weight: bold;
+  }
+
+  /* ==============================
+    PHOTO AND VIDEO GALLERY
+  ============================== */
+
+  .gallery-section {
+    position: relative;
+    z-index: 1;
+    padding: 45px 20px;
+    text-align: center;
+  }
+
+  .section-subtitle {
+    color: #89576d;
+    margin-bottom: 30px;
+  }
+
+  .photo-grid,
+  .video-grid {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .photo-placeholder,
+  .video-placeholder {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f6;
+    border: 2px dashed #ff9fbd;
+    border-radius: 18px;
+    color: #e84375;
+    transition: transform 0.3s ease;
+  }
+
+  .photo-placeholder:hover,
+  .video-placeholder:hover {
+    transform: translateY(-5px);
+  }
+
+  .photo-placeholder span,
+  .video-placeholder span {
+    font-size: 40px;
+  }
+
+  /* ==============================
+    FOOTER
+  ============================== */
+
+  .birthday-footer {
+    position: relative;
+    z-index: 1;
+    padding: 35px 15px;
+    text-align: center;
+    color: #e84375;
+    background: #fff0f6;
+    font-weight: bold;
+  }
+
+  .birthday-footer p {
+    margin-bottom: 0;
+    font-weight: normal;
+  }
+
+  /* ==============================
+    RESPONSIVE DESIGN
+  ============================== */
+
+  @media (max-width: 600px) {
+
+    .hero {
+      padding: 90px 15px 45px;
+    }
+
+    .top-caption {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+    }
+
+    .birthday-subtitle {
+      font-size: 14px;
+    }
+
+    .gift-area {
+      margin-top: 55px;
+      gap: 30px;
+    }
+
+    .gift-message {
+      width: 95%;
+      padding: 25px 18px;
+    }
+
+    .gift-message h2 {
+      font-size: 22px;
+    }
+
+    .gift-message p {
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .photo-grid,
+    .video-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .photo-placeholder,
+    .video-placeholder {
+      min-height: 145px;
+    }
+
+    .message-card {
+      padding: 25px 18px;
+      font-size: 14px;
+    }
+
+    .music-button {
+      top: 12px;
+      right: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .photo-grid,
+    .video-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+
+  /* =================================
+    FULL SCREEN BIRTHDAY GIFT POPUP
+  ================================= */
+
+  .gift-modal-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(45, 12, 30, 0.78);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
+
+    z-index: 999999;
+    overflow-y: auto;
+
+    animation: giftOverlayIn 0.35s ease;
+  }
+
+  .gift-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 40px 30px;
+    margin: auto;
+
+    text-align: center;
+    color: #80304f;
+
+    background: linear-gradient(
+      145deg,
+      #fffafd,
+      #ffe0ed,
+      #fff0f6
+    );
+
+    border: 3px solid #ff9fbd;
+    border-radius: 30px;
+
+    box-shadow:
+      0 20px 70px rgba(255, 80, 140, 0.35),
+      0 0 35px rgba(255, 182, 208, 0.3);
+
+    animation: giftCardIn 0.65s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .gift-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #ffe0eb;
+    color: #e84375;
+
+    font-size: 27px;
+    cursor: pointer;
+  }
+
+  .gift-modal-close:hover {
+    background: #ffbad1;
+  }
+
+  .gift-modal-sparkles {
+    font-size: 30px;
+    margin-bottom: 12px;
+  }
+
+  .gift-modal-icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+
+    animation: giftIconFloat 2s infinite ease-in-out;
+  }
+
+  .gift-modal-card h2 {
+    color: #e84375;
+    font-size: 27px;
+    line-height: 1.4;
+    margin: 10px 0;
+  }
+
+  .gift-modal-divider {
+    color: #ff5d91;
+    font-size: 22px;
+    margin: 18px 0;
+  }
+
+  .gift-modal-card p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #71334e;
+    margin: 15px 0;
+  }
+
+  .gift-modal-card h3 {
+    color: #e84375;
+    font-size: 24px;
+    margin-top: 25px;
+  }
+
+  .gift-modal-hearts {
+    font-size: 30px;
+    margin: 18px 0;
+    animation: giftHeartFloat 1.8s infinite ease-in-out;
+  }
+
+  .gift-modal-signature {
+    font-size: 14px !important;
+    color: #e84375 !important;
+    font-weight: bold;
+  }
+
+  @keyframes giftOverlayIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes giftCardIn {
+    from {
+      opacity: 0;
+      transform: translateY(45px) scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes giftIconFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes giftHeartFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 600px) {
+    .gift-modal-overlay {
+      padding: 15px;
+    }
+
+    .gift-modal-card {
+      padding: 38px 20px 28px;
+      max-width: 400px;
+      border-radius: 24px;
+    }
+
+    .gift-modal-card h2 {
+      font-size: 23px;
+    }
+
+    .gift-modal-card p {
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .gift-modal-card h3 {
+      font-size: 21px;
+    }
+  }
+  
+
+
+  

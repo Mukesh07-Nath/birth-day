@@ -1,0 +1,597 @@
+
+import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
+import emailjs from "@emailjs/browser";
+import "./App.css";
+
+const photos = [
+  "/images/photo1.jpg",
+  "/images/photo2.jpg",
+  "/images/photo3.jpg",
+  "/images/photo4.jpg",
+  "/images/photo5.jpg",
+  "/images/photo6.jpg",
+];
+
+export default function App() {
+  const [surprise, setSurprise] = useState(false);
+  const [music, setMusic] = useState(false);
+  const [giftOpen, setGiftOpen] = useState(false);
+
+  const [page, setPage] = useState("home");
+  const [senderName, setSenderName] = useState("");
+  const [wish, setWish] = useState("");
+  const [wishSending, setWishSending] = useState(false);
+  const [wishSuccess, setWishSuccess] = useState(false);
+  const [wishError, setWishError] = useState("");
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
+
+  const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+  // Scroll animation observer
+  useEffect(() => {
+    const elements = document.querySelectorAll(".scroll-reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.1,
+        rootMargin: "0px 0px -30px 0px",
+      }
+    );
+
+    elements.forEach((element) => observer.observe(element));
+
+    return () => observer.disconnect();
+  }, [page]);
+
+  // Send birthday wish
+  const submitWish = async (e) => {
+    e.preventDefault();
+
+    setWishError("");
+
+    if (!senderName.trim()) {
+      setWishError("Please enter your name ❤️");
+      return;
+    }
+
+    if (!wish.trim()) {
+      setWishError("Please write your wish first ❤️");
+      return;
+    }
+
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      setWishError(
+        "EmailJS configuration is missing. Please check your .env file."
+      );
+      return;
+    }
+
+    setWishSending(true);
+
+    const templateParams = {
+      from_name: senderName.trim(),
+      wish_message: wish.trim(),
+    };
+
+    try {
+      const response = await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        templateParams,
+        PUBLIC_KEY
+      );
+
+      console.log("Wish email sent successfully:", response);
+
+      setWishSuccess(true);
+      setWishError("");
+    } catch (error) {
+      console.error("EmailJS status:", error.status);
+      console.error("EmailJS message:", error.text);
+      console.error("Full EmailJS error:", error);
+
+      setWishError(
+        error.text || "Unable to send your wish. Please try again."
+      );
+    } finally {
+      setWishSending(false);
+    }
+  };
+
+  // Music toggle
+  const toggleMusic = () => {
+    const audio = document.getElementById("birthday-music");
+
+    if (!audio) return;
+
+    if (music) {
+      audio.pause();
+      setMusic(false);
+    } else {
+      audio.play()
+        .then(() => setMusic(true))
+        .catch((error) => {
+          console.error("Music playback error:", error);
+          setMusic(false);
+        });
+    }
+  };
+
+  // =================================
+  // MAKE A WISH PAGE
+  // =================================
+
+  if (page === "wish") {
+    return (
+      <main className="wish-page">
+
+        <div className="floating-hearts">
+          {Array.from({ length: 20 }).map((_, i) => (
+            <span
+              key={i}
+              className="floating-heart"
+              style={{
+                left: `${(i * 17 + 5) % 100}%`,
+                animationDelay: `${i * 0.7}s`,
+                animationDuration: `${7 + (i % 5)}s`,
+                fontSize: `${16 + (i % 4) * 8}px`,
+              }}
+            >
+              {["❤️", "💕", "💖", "💗", "💘"][i % 5]}
+            </span>
+          ))}
+        </div>
+
+        <div className="wish-stars">
+          ✨　　　 ⭐　　　 ✨
+        </div>
+
+        <button
+          className="wish-back-button"
+          onClick={() => {
+            setPage("home");
+            setWishError("");
+            setWishSuccess(false);
+          }}
+        >
+          ← Back to Birthday
+        </button>
+
+        <section className="wish-card">
+
+          <div className="wish-card-icon">🌠</div>
+
+          <p className="wish-small-title">
+            A LITTLE MOMENT OF MAGIC
+          </p>
+
+          <h1>Make a Wish ✨</h1>
+
+          <p className="wish-description">
+            Close your eyes, think of something beautiful
+            and write your heart's wish below.
+          </p>
+
+          <form onSubmit={submitWish}>
+
+            <input
+              type="text"
+              className="wish-name-input"
+              placeholder="Enter your name..."
+              value={senderName}
+              onChange={(e) => {
+                setSenderName(e.target.value);
+                setWishError("");
+              }}
+              maxLength={100}
+              required
+              disabled={wishSending}
+            />
+
+            <textarea
+              className="wish-textarea"
+              placeholder="Write your beautiful wish here..."
+              value={wish}
+              onChange={(e) => {
+                setWish(e.target.value);
+                setWishError("");
+              }}
+              rows="6"
+              maxLength={1000}
+              required
+              disabled={wishSending}
+            />
+
+            <p className="wish-counter">
+              {wish.length}/1000
+            </p>
+
+            {wishError && (
+              <p className="wish-error">
+                {wishError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="wish-submit-button"
+              disabled={wishSending}
+            >
+              {wishSending
+                ? "Sending Your Wish... ✨"
+                : "Send My Wish 💌"}
+            </button>
+
+          </form>
+
+          <p className="wish-footer-text">
+            ✨ Every beautiful wish deserves a chance. ✨
+          </p>
+
+        </section>
+
+        {wishSuccess && createPortal(
+          <div className="wish-success-overlay">
+            <div className="wish-success-card">
+
+              <div className="wish-success-icon">🌟</div>
+
+              <h2>Your Wish Has Been Sent! ❤️</h2>
+
+              <p>
+                Thank you, {senderName}! Your beautiful
+                wish has been received successfully.
+                May all your dreams come true! ✨
+              </p>
+
+              <div className="wish-success-hearts">
+                💖 ✨ 💖
+              </div>
+
+              <button
+                className="wish-submit-button"
+                onClick={() => {
+                  setWishSuccess(false);
+                  setWish("");
+                  setSenderName("");
+                  setPage("home");
+                }}
+              >
+                Back to Birthday ❤️
+              </button>
+
+            </div>
+          </div>,
+          document.body
+        )}
+
+      </main>
+    );
+  }
+
+  // =================================
+  // HOMEPAGE
+  // =================================
+
+  return (
+    <main className="birthday-page">
+
+      {/* Background balloons */}
+
+      <div className="balloon-container">
+        {Array.from({ length: 12 }).map((_, i) => (
+          <span
+            key={i}
+            className="balloon"
+            style={{
+              left: `${(i * 17 + 5) % 100}%`,
+              animationDelay: `${i * 0.8}s`,
+              backgroundColor: [
+                "#ff8fab",
+                "#c8a2ff",
+                "#ffd6a5",
+                "#bde0fe",
+                "#ffc8dd",
+              ][i % 5],
+            }}
+          />
+        ))}
+      </div>
+
+      {/* Background music */}
+
+      <audio id="birthday-music" loop>
+        <source src="/birthday-music.mp3" type="audio/mpeg" />
+      </audio>
+
+      <button
+        type="button"
+        className="music-button"
+        onClick={toggleMusic}
+      >
+        {music ? "🔊 Music On" : "🎵 Play Music"}
+      </button>
+
+      {/* Hero Section */}
+
+      <section className="hero">
+
+        <p className="top-caption">
+          ✨ A SPECIAL DAY FOR SOMEONE SPECIAL ✨
+        </p>
+
+        <h1 className="birthday-title">
+          Happy Birthday
+        </h1>
+
+        <h2 className="birthday-name">
+           <b>PUSPA</b> ❤️
+        </h2>
+
+        <p className="birthday-subtitle">
+          Today is all about you. May your life always
+          be filled with love, laughter and endless happiness.
+        </p>
+
+        {/* Animated Gift */}
+
+        <div className="gift-area">
+
+          <div
+            className={`gift ${giftOpen ? "gift-open" : ""}`}
+            onClick={() => setGiftOpen(!giftOpen)}
+            role="button"
+            aria-label="Open birthday gift"
+            aria-pressed={giftOpen}
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setGiftOpen(!giftOpen);
+              }
+            }}
+          >
+
+            <div className="gift-lid">
+              <div className="gift-bow">🎀</div>
+            </div>
+
+            <div className="gift-box">
+              <div className="gift-ribbon" />
+              <div className="gift-ribbon-horizontal" />
+            </div>
+
+          </div>
+
+        </div>
+
+        <p className="gift-hint">
+          {giftOpen
+            ? "Your little surprise is waiting for you ❤️"
+            : "Tap the gift box to open your surprise 🎁"}
+        </p>
+
+        {/* Birthday Action Buttons */}
+
+        <div className="birthday-action-buttons">
+
+          <button
+            className="surprise-button"
+            onClick={() => setSurprise(!surprise)}
+          >
+            {surprise
+              ? "Hide Surprises ✨"
+              : "Show More Surprises 💝"}
+          </button>
+
+          <button
+            className="make-wish-button"
+            onClick={() => {
+              setPage("wish");
+              setWishError("");
+              setWishSuccess(false);
+            }}
+          >
+            Make a Wish ✨
+          </button>
+
+        </div>
+
+        {surprise && (
+          <div className="surprise-message">
+
+            <h2>💗 A Little Message For You 💗</h2>
+
+            <p>
+              You deserve every beautiful thing this world
+              has to offer. Keep smiling, keep shining,
+              and never stop being wonderful!
+            </p>
+
+            <div className="surprise-emojis">
+              🎂 🎁 💐 💖 ✨
+            </div>
+
+          </div>
+        )}
+
+      </section>
+
+      {/* Birthday Gift Popup */}
+
+      {giftOpen && createPortal(
+        <div
+          className="gift-modal-overlay"
+          onClick={() => setGiftOpen(false)}
+        >
+
+          <div
+            className="gift-modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gift-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+
+            <button
+              type="button"
+              className="gift-modal-close"
+              onClick={() => setGiftOpen(false)}
+              aria-label="Close message"
+            >
+              ×
+            </button>
+
+            <div className="gift-modal-sparkles">
+              ✨ 💖 ✨
+            </div>
+
+            <div className="gift-modal-icon">🎁</div>
+
+            <h2 id="gift-modal-title">
+              A Little Surprise For You!
+            </h2>
+
+            <div className="gift-modal-divider">
+              ❤️
+            </div>
+
+            <p>
+              You are one of the most beautiful parts
+              of my life. Every moment with you is special.
+              You make ordinary days feel extraordinary.
+              I hope your birthday is filled with beautiful
+              memories, endless smiles and all the happiness
+              you deserve.
+            </p>
+
+            <h3>Happy Birthday! ❤️</h3>
+
+            <div className="gift-modal-hearts">
+              💕 💗 💕
+            </div>
+
+            <p className="gift-modal-signature">
+              Made with endless love ❤️
+            </p>
+
+          </div>
+        </div>,
+        document.body
+      )}
+
+      {/* Birthday Message */}
+
+      <section className="message-section scroll-reveal from-left">
+
+        <h2 className="scroll-reveal from-right">
+          A Birthday Wish For You 💌
+        </h2>
+
+        <div className="message-card scroll-reveal from-left">
+          My dear, I hope this birthday brings you
+          countless reasons to smile. May every dream
+          you have come closer to reality.
+          Thank you for making life more beautiful.
+          Wishing you a lifetime of happiness! ❤️
+
+          <div className="signature">
+            With lots of love ❤️
+          </div>
+        </div>
+
+      </section>
+
+      {/* Photo Gallery */}
+
+      <section className="gallery-section">
+
+        <h2 className="scroll-reveal from-left">
+          📸 Beautiful Memories
+        </h2>
+
+        <p className="section-subtitle scroll-reveal from-right">
+          Every picture tells a beautiful story.
+        </p>
+
+        <div className="photo-grid">
+
+          {photos.map((photo, index) => (
+            <div
+              className={`photo-placeholder scroll-reveal ${
+                index % 2 === 0 ? "from-left" : "from-right"
+              }`}
+              key={index}
+              style={{
+                transitionDelay: `${(index % 3) * 0.15}s`,
+              }}
+            >
+
+              <img
+  src={photo}
+  alt={`Beautiful memory ${index + 1}`}
+  className="gallery-photo"
+  loading="lazy"
+  onClick={() => setSelectedPhoto(photo)}
+  role="button"
+  tabIndex={0}
+  onKeyDown={(e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      setSelectedPhoto(photo);
+    }
+  }}
+/>
+
+            </div>
+          ))}
+
+        </div>
+
+      </section>
+      {/* Full Photo Preview */}
+
+{selectedPhoto && createPortal(
+  <div
+    className="photo-preview-overlay"
+    onClick={() => setSelectedPhoto(null)}
+  >
+    <button
+      className="photo-preview-close"
+      onClick={() => setSelectedPhoto(null)}
+      aria-label="Close photo"
+    >
+      ×
+    </button>
+
+    <img
+      src={selectedPhoto}
+      alt="Full-size birthday memory"
+      className="photo-preview-image"
+      onClick={(e) => e.stopPropagation()}
+    />
+  </div>,
+  document.body
+)}
+
+      {/* Footer */}
+
+      <footer className="birthday-footer scroll-reveal from-bottom">
+        Made with ❤️ just for you
+        <p>May your happiness never end ✨<i>BONDAM</i></p>
+      </footer>
+
+    </main>
+  );
+}
