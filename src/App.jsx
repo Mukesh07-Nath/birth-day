@@ -1,7 +1,7 @@
-
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import emailjs from "@emailjs/browser";
+import CakePage from "./CakePage.jsx";
 import "./App.css";
 
 const photos = [
@@ -11,6 +11,25 @@ const photos = [
   "/images/photo4.jpg",
   "/images/photo5.jpg",
   "/images/photo6.jpg",
+  "/images/photo8.jpg",
+  "/images/photo9.jpg",
+  "/images/photo10.jpg",
+
+];
+
+const messages = [
+  "Today is all about you. ❤️",
+  "May your life always be filled with love and laughter. 💕",
+  "You deserve all the happiness in this world. ✨",
+  "May every dream in your heart come true. 🌸",
+  "Keep shining and spreading your beautiful smile. 😊",
+  "May your days be filled with endless joy. 💖",
+  "You are special, today and every day. 🦋",
+  "May life surprise you with beautiful moments. 🌷",
+  "Wishing you countless reasons to smile. 💝",
+  "Never stop dreaming and believing in yourself. ✨",
+  "May happiness follow you wherever you go. ❤️",
+  "Here's to another year of beautiful memories! 🎂",
 ];
 
 export default function App() {
@@ -18,17 +37,57 @@ export default function App() {
   const [music, setMusic] = useState(false);
   const [giftOpen, setGiftOpen] = useState(false);
 
+  // Page navigation
+  const [showCakePage, setShowCakePage] = useState(false);
   const [page, setPage] = useState("home");
+
+  // Birthday wish form
   const [senderName, setSenderName] = useState("");
   const [wish, setWish] = useState("");
   const [wishSending, setWishSending] = useState(false);
   const [wishSuccess, setWishSuccess] = useState(false);
   const [wishError, setWishError] = useState("");
+
+  // Photo preview
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
+  // Typewriter animation
+  const [messageIndex, setMessageIndex] = useState(0);
+  const [typedText, setTypedText] = useState("");
+
+  // EmailJS configuration
   const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
   const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
   const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+  // Typewriter effect
+  useEffect(() => {
+    const currentMessage = messages[messageIndex];
+    let index = 0;
+    let nextMessageTimer;
+
+    const typing = setInterval(() => {
+      index++;
+
+      setTypedText(currentMessage.slice(0, index));
+
+      if (index >= currentMessage.length) {
+        clearInterval(typing);
+
+        nextMessageTimer = setTimeout(() => {
+          setTypedText("");
+          setMessageIndex(
+            (prev) => (prev + 1) % messages.length
+          );
+        }, 2000);
+      }
+    }, 60);
+
+    return () => {
+      clearInterval(typing);
+      clearTimeout(nextMessageTimer);
+    };
+  }, [messageIndex]);
 
   // Scroll animation observer
   useEffect(() => {
@@ -127,6 +186,18 @@ export default function App() {
         });
     }
   };
+
+  // =================================
+  // CAKE PAGE
+  // =================================
+
+  if (showCakePage) {
+    return (
+      <CakePage
+        onBack={() => setShowCakePage(false)}
+      />
+    );
+  }
 
   // =================================
   // MAKE A WISH PAGE
@@ -230,7 +301,7 @@ export default function App() {
             >
               {wishSending
                 ? "Sending Your Wish... ✨"
-                : "Send My Wish 💌"}
+                : "Send Your Wish To God 💌"}
             </button>
 
           </form>
@@ -336,12 +407,14 @@ export default function App() {
         </h1>
 
         <h2 className="birthday-name">
-           <b>PUSPA</b> ❤️
+          <b>PUSPA</b> ❤️
         </h2>
 
+        {/* Typewriter Message */}
+
         <p className="birthday-subtitle">
-          Today is all about you. May your life always
-          be filled with love, laughter and endless happiness.
+          {typedText}
+          <span className="typing-cursor">|</span>
         </p>
 
         {/* Animated Gift */}
@@ -395,7 +468,17 @@ export default function App() {
               : "Show More Surprises 💝"}
           </button>
 
+
+          {/* NEW CAKE PAGE BUTTON */}
+
           <button
+            className="cut-cake-btn"
+            onClick={() => setShowCakePage(true)}
+          >
+            🎂 Let's Cut the Cake!
+          </button>
+
+ <button
             className="make-wish-button"
             onClick={() => {
               setPage("wish");
@@ -405,8 +488,9 @@ export default function App() {
           >
             Make a Wish ✨
           </button>
-
         </div>
+
+        {/* More Surprises */}
 
         {surprise && (
           <div className="surprise-message">
@@ -539,20 +623,20 @@ export default function App() {
             >
 
               <img
-  src={photo}
-  alt={`Beautiful memory ${index + 1}`}
-  className="gallery-photo"
-  loading="lazy"
-  onClick={() => setSelectedPhoto(photo)}
-  role="button"
-  tabIndex={0}
-  onKeyDown={(e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      setSelectedPhoto(photo);
-    }
-  }}
-/>
+                src={photo}
+                alt={`Beautiful memory ${index + 1}`}
+                className="gallery-photo"
+                loading="lazy"
+                onClick={() => setSelectedPhoto(photo)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelectedPhoto(photo);
+                  }
+                }}
+              />
 
             </div>
           ))}
@@ -560,36 +644,43 @@ export default function App() {
         </div>
 
       </section>
+
       {/* Full Photo Preview */}
 
-{selectedPhoto && createPortal(
-  <div
-    className="photo-preview-overlay"
-    onClick={() => setSelectedPhoto(null)}
-  >
-    <button
-      className="photo-preview-close"
-      onClick={() => setSelectedPhoto(null)}
-      aria-label="Close photo"
-    >
-      ×
-    </button>
+      {selectedPhoto && createPortal(
+        <div
+          className="photo-preview-overlay"
+          onClick={() => setSelectedPhoto(null)}
+        >
 
-    <img
-      src={selectedPhoto}
-      alt="Full-size birthday memory"
-      className="photo-preview-image"
-      onClick={(e) => e.stopPropagation()}
-    />
-  </div>,
-  document.body
-)}
+          <button
+            className="photo-preview-close"
+            onClick={() => setSelectedPhoto(null)}
+            aria-label="Close photo"
+          >
+            ×
+          </button>
+
+          <img
+            src={selectedPhoto}
+            alt="Full-size birthday memory"
+            className="photo-preview-image"
+            onClick={(e) => e.stopPropagation()}
+          />
+
+        </div>,
+        document.body
+      )}
 
       {/* Footer */}
 
       <footer className="birthday-footer scroll-reveal from-bottom">
         Made with ❤️ just for you
-        <p>May your happiness never end ✨<i>BONDAM</i></p>
+
+        <p>
+          May your happiness never end ✨
+          <i>BONDAM</i>
+        </p>
       </footer>
 
     </main>
