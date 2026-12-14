@@ -51,9 +51,47 @@ export default function App() {
   // Photo preview
   const [selectedPhoto, setSelectedPhoto] = useState(null);
 
+  // New homepage experiences
+  const [showWelcome, setShowWelcome] = useState(true);
+  const [welcomeOpening, setWelcomeOpening] = useState(false);
+  const [selectedMystery, setSelectedMystery] = useState(null);
+  const [celebrating, setCelebrating] = useState(false);
+
   // Typewriter animation
   const [messageIndex, setMessageIndex] = useState(0);
   const [typedText, setTypedText] = useState("");
+
+  // Stop the celebration effects after a short show.
+  useEffect(() => {
+    if (!celebrating) return;
+    const timer = setTimeout(() => setCelebrating(false), 6500);
+    return () => clearTimeout(timer);
+  }, [celebrating]);
+
+  // Open the welcome curtains, then reveal the homepage.
+  const openWelcome = () => {
+    if (welcomeOpening) return;
+    setWelcomeOpening(true);
+    setTimeout(() => setShowWelcome(false), 1500);
+  };
+
+  const mysteryGifts = [
+    {
+      icon: "💌",
+      title: "A Little Note",
+      text: "May every new day bring you a reason to smile, a dream to follow and a beautiful memory to keep. You deserve so much happiness! 💗",
+    },
+    {
+      icon: "🌷",
+      title: "A Wish for You",
+      text: "May your year bloom with new opportunities, peaceful moments, lovely surprises and all the things that make your heart happy. 🌸",
+    },
+    {
+      icon: "✨",
+      title: "A Secret Surprise",
+      text: "Here is your reminder that you are one of a kind. Keep being curious, keep shining and never stop believing in the wonderful things ahead! 💖",
+    },
+  ];
 
   // EmailJS configuration
   const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
@@ -380,6 +418,24 @@ export default function App() {
         ))}
       </div>
 
+      {/* Falling rose petals */}
+      <div className="petal-container" aria-hidden="true">
+        {Array.from({ length: 22 }).map((_, i) => (
+          <span
+            className="rose-petal"
+            key={i}
+            style={{
+              left: `${(i * 19 + 3) % 100}%`,
+              animationDelay: `${(i % 11) * 0.8}s`,
+              animationDuration: `${8 + (i % 6)}s`,
+              fontSize: `${14 + (i % 4) * 5}px`,
+            }}
+          >
+            {i % 3 === 0 ? "🌸" : i % 3 === 1 ? "🌹" : "💮"}
+          </span>
+        ))}
+      </div>
+
       {/* Background music */}
 
       <audio id="birthday-music" loop>
@@ -489,6 +545,36 @@ export default function App() {
             Make a Wish ✨
           </button>
         </div>
+
+        {/* Mystery gift cards */}
+        <section className="mystery-section scroll-reveal">
+          <h2>🎁 Three Little Surprises</h2>
+          <p>Choose a gift to reveal a special message.</p>
+          <div className="mystery-grid">
+            {mysteryGifts.map((gift, index) => (
+              <button
+                type="button"
+                className={`mystery-card ${selectedMystery === index ? "mystery-card-selected" : ""}`}
+                key={gift.title}
+                onClick={() => setSelectedMystery(selectedMystery === index ? null : index)}
+                aria-expanded={selectedMystery === index}
+              >
+                <span className="mystery-card-icon">{gift.icon}</span>
+                <strong>{gift.title}</strong>
+                <span className="mystery-card-hint">
+                  {selectedMystery === index ? "Tap to close" : "Tap to reveal ✨"}
+                </span>
+              </button>
+            ))}
+          </div>
+          {selectedMystery !== null && (
+            <div className="mystery-reveal" key={selectedMystery}>
+              <span>💖</span>
+              <h3>{mysteryGifts[selectedMystery].title}</h3>
+              <p>{mysteryGifts[selectedMystery].text}</p>
+            </div>
+          )}
+        </section>
 
         {/* More Surprises */}
 
@@ -668,6 +754,56 @@ export default function App() {
             onClick={(e) => e.stopPropagation()}
           />
 
+        </div>,
+        document.body
+      )}
+
+      {/* Grand celebration effects */}
+      {celebrating && createPortal(
+        <div className="celebration-overlay" aria-live="polite">
+          <div className="celebration-message">
+            <span>🎉 ✨ 🎂 ✨ 🎉</span>
+            <h2>Happy Birthday, PUSPA!</h2>
+            <p>Let the celebration begin! 💖</p>
+          </div>
+          {Array.from({ length: 55 }).map((_, i) => (
+            <span
+              className="celebration-confetti"
+              key={i}
+              style={{
+                left: `${(i * 37) % 100}%`,
+                animationDelay: `${(i % 13) * 0.12}s`,
+                animationDuration: `${2.5 + (i % 5) * 0.45}s`,
+              }}
+            >
+              {["🎊", "✨", "💖", "🎉", "💕"][i % 5]}
+            </span>
+          ))}
+          <button
+            type="button"
+            className="celebration-close"
+            onClick={() => setCelebrating(false)}
+          >
+            Close ✕
+          </button>
+        </div>,
+        document.body
+      )}
+
+      {/* Magical welcome curtain */}
+      {showWelcome && createPortal(
+        <div className={`welcome-screen ${welcomeOpening ? "welcome-opening" : ""}`}>
+          <div className="welcome-curtain welcome-curtain-left" />
+          <div className="welcome-curtain welcome-curtain-right" />
+          <div className="welcome-content">
+            <div className="welcome-sparkles">✨ 🌸 ✨</div>
+            <p>A LITTLE SURPRISE IS WAITING</p>
+            <h1>For PUSPA</h1>
+            <span>Are you ready for a little birthday magic?</span>
+            <button type="button" onClick={openWelcome} disabled={welcomeOpening}>
+              {welcomeOpening ? "Opening your surprise..." : "Open Your Surprise 💗"}
+            </button>
+          </div>
         </div>,
         document.body
       )}
