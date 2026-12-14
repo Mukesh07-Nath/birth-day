@@ -1715,4 +1715,243 @@ overflow: visible;
 }
 
 
-  
+
+/* =====================================================
+   NEW HOMEPAGE FEATURES: WELCOME, PETALS, MYSTERY GIFTS
+   AND GRAND CELEBRATION
+===================================================== */
+
+/* Magical welcome screen */
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff0f6, #ffd6e5, #f8dfff);
+}
+.welcome-curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 1;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.12) 0 12px, transparent 12px 28px),
+    linear-gradient(135deg, #e84375, #ff8fab 55%, #c94b83);
+  box-shadow: inset 0 0 45px rgba(112, 18, 60, .2);
+  transition: transform 1.45s cubic-bezier(.7, 0, .2, 1);
+}
+.welcome-curtain-left { left: 0; border-right: 3px solid #ffd1e0; }
+.welcome-curtain-right { right: 0; border-left: 3px solid #ffd1e0; }
+.welcome-opening .welcome-curtain-left { transform: translateX(-102%); }
+.welcome-opening .welcome-curtain-right { transform: translateX(102%); }
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  width: min(90%, 480px);
+  padding: 35px 24px;
+  text-align: center;
+  color: #9e2857;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 28px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 20px 60px rgba(142, 35, 85, .2);
+  animation: welcomePop .8s ease both;
+}
+.welcome-sparkles { font-size: 30px; margin-bottom: 12px; }
+.welcome-content > p {
+  color: #c04476;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+.welcome-content h1 {
+  margin: 8px 0;
+  color: #e84375;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 8vw, 64px);
+}
+.welcome-content > span { display: block; color: #80536a; line-height: 1.7; }
+.welcome-content button {
+  margin-top: 24px;
+  padding: 14px 25px;
+  border: 0;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(135deg, #ff75a5, #d93673);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px #e8437544;
+  transition: transform .25s ease;
+}
+.welcome-content button:hover { transform: translateY(-3px); }
+.welcome-content button:disabled { cursor: default; opacity: .8; }
+@keyframes welcomePop {
+  from { opacity: 0; transform: translateY(18px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.welcome-opening .welcome-content {
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+/* Falling rose petals */
+.petal-container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rose-petal {
+  position: absolute;
+  top: -45px;
+  opacity: 0;
+  filter: drop-shadow(0 3px 5px rgba(190, 65, 110, .15));
+  animation: rosePetalFall linear infinite;
+}
+@keyframes rosePetalFall {
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: .75; }
+  85% { opacity: .7; }
+  100% { transform: translate3d(70px, 110vh, 0) rotate(520deg); opacity: 0; }
+}
+
+/* Three mystery gift cards */
+.mystery-section {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 30px, 900px);
+  margin: 20px auto 55px;
+  text-align: center;
+}
+.mystery-section h2 { color: #e84375; margin-bottom: 8px; }
+.mystery-section > p { color: #89576d; margin-bottom: 22px; }
+.mystery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.mystery-card {
+  min-width: 0;
+  min-height: 175px;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #ffb6d0;
+  border-radius: 22px;
+  color: #8c3157;
+  background: linear-gradient(145deg, #fff, #fff0f6);
+  box-shadow: 0 10px 28px rgba(232, 67, 117, .12);
+  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.mystery-card:hover, .mystery-card-selected {
+  transform: translateY(-6px);
+  border-color: #e84375;
+  box-shadow: 0 15px 32px rgba(232, 67, 117, .2);
+}
+.mystery-card-icon { font-size: 42px; }
+.mystery-card strong { color: #e84375; font-size: 17px; }
+.mystery-card-hint { color: #9b6b80; font-size: 12px; }
+.mystery-reveal {
+  max-width: 650px;
+  margin: 24px auto 0;
+  padding: 25px;
+  border: 1px solid #ffb6d0;
+  border-radius: 22px;
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 12px 30px rgba(232, 67, 117, .13);
+  animation: mysteryReveal .45s ease both;
+}
+.mystery-reveal > span { font-size: 30px; }
+.mystery-reveal h3 { color: #e84375; margin: 8px 0; }
+.mystery-reveal p { color: #71334e; line-height: 1.8; margin: 0; }
+@keyframes mysteryReveal {
+  from { opacity: 0; transform: translateY(15px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Grand celebration */
+.birthday-action-buttons .celebrate-button {
+  background: linear-gradient(135deg, #8b5cf6, #d946a6);
+}
+.celebration-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000001;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+  background: rgba(45, 12, 38, .88);
+  backdrop-filter: blur(7px);
+  animation: celebrationFade .35s ease both;
+}
+.celebration-message {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 520px);
+  padding: 35px 22px;
+  text-align: center;
+  border: 2px solid #ffc1d7;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #fff, #ffe5ef);
+  box-shadow: 0 0 45px rgba(255, 117, 165, .45);
+  animation: celebrationPop .6s cubic-bezier(.2,.8,.2,1) both;
+}
+.celebration-message span { font-size: 30px; }
+.celebration-message h2 {
+  color: #e84375;
+  font-size: clamp(28px, 6vw, 42px);
+  margin: 15px 0 8px;
+}
+.celebration-message p { color: #89576d; margin: 0; }
+.celebration-confetti {
+  position: absolute;
+  top: -45px;
+  font-size: 25px;
+  animation: celebrationRain linear infinite;
+  pointer-events: none;
+}
+.celebration-close {
+  position: absolute;
+  z-index: 3;
+  right: 18px;
+  top: 18px;
+  padding: 10px 16px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 22px;
+  color: white;
+  background: rgba(255,255,255,.16);
+  cursor: pointer;
+}
+@keyframes celebrationRain {
+  to { transform: translateY(115vh) rotate(650deg); opacity: .15; }
+}
+@keyframes celebrationFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes celebrationPop {
+  from { opacity: 0; transform: scale(.75) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Keep the new effects comfortable on smaller screens */
+@media (max-width: 600px) {
+  .mystery-grid { grid-template-columns: 1fr; gap: 12px; }
+  .mystery-card { min-height: 125px; padding: 16px; }
+  .mystery-card-icon { font-size: 34px; }
+  .mystery-reveal { padding: 20px 16px; }
+  .welcome-content { padding: 30px 18px; }
+  .celebration-message { padding: 30px 16px; }
+  .celebration-close { top: 10px; right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rose-petal, .celebration-confetti { animation: none !important; display: none; }
+  .welcome-curtain, .welcome-content, .mystery-reveal { transition: none !important; animation: none !important; }
+}
