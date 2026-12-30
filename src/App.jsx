@@ -41,6 +41,10 @@ export default function App() {
   const [showCakePage, setShowCakePage] = useState(false);
   const [page, setPage] = useState("home");
 
+  // New Year 2027 surprise
+  const [newYearCountdown, setNewYearCountdown] = useState(3);
+  const [newYearReady, setNewYearReady] = useState(false);
+
   // Birthday wish form
   const [senderName, setSenderName] = useState("");
   const [wish, setWish] = useState("");
@@ -60,6 +64,22 @@ export default function App() {
   // Typewriter animation
   const [messageIndex, setMessageIndex] = useState(0);
   const [typedText, setTypedText] = useState("");
+
+  // New Year countdown
+  useEffect(() => {
+  if (page !== "newyear" || newYearReady) return;
+
+  if (newYearCountdown <= 0) {
+    setNewYearReady(true);
+    return;
+  }
+
+  const timer = setTimeout(() => {
+    setNewYearCountdown((prev) => prev - 1);
+  }, 1000);
+
+  return () => clearTimeout(timer);
+}, [page, newYearCountdown, newYearReady]);
 
   // Stop the celebration effects after a short show.
   useEffect(() => {
@@ -237,6 +257,178 @@ export default function App() {
     );
   }
 
+// =================================
+// NEW YEAR 2027 SURPRISE PAGE
+// =================================
+
+if (page === "newyear") {
+  return (
+    <main className="newyear-page">
+
+      <div className="newyear-stars">
+        {Array.from({ length: 35 }).map((_, i) => (
+          <span
+            key={i}
+            style={{
+              left: `${(i * 29) % 100}%`,
+              top: `${(i * 17) % 100}%`,
+              animationDelay: `${i * 0.2}s`,
+            }}
+          >
+            ✨
+          </span>
+        ))}
+      </div>
+
+      <div className="newyear-hearts">
+        {Array.from({ length: 18 }).map((_, i) => (
+          <span
+            key={i}
+            style={{
+              left: `${(i * 23) % 100}%`,
+              animationDelay: `${i * 0.5}s`,
+            }}
+          >
+            {i % 2 === 0 ? "💖" : "💕"}
+          </span>
+        ))}
+      </div>
+
+      <button
+        className="newyear-back"
+        onClick={() => {
+          setPage("home");
+          setNewYearCountdown(3);
+          setNewYearReady(false);
+        }}
+      >
+        ← Back to Birthday
+      </button>
+
+      {!newYearReady ? (
+
+        <div className="newyear-countdown">
+          <p>A LITTLE MAGIC IS ABOUT TO BEGIN</p>
+
+          <h1>{newYearCountdown === 0 ? "✨" : newYearCountdown}</h1>
+
+          <h2>Get Ready, PUSPA! ❤️</h2>
+
+          <p>Something beautiful is waiting for you...</p>
+        </div>
+
+      ) : (
+
+        <div className="newyear-content">
+
+          <div className="newyear-fireworks">
+            🎆 ✨ 🎇 ✨ 🎆
+          </div>
+
+          <p className="newyear-top-text">
+            A BRAND NEW CHAPTER BEGINS...
+          </p>
+
+          <h1>
+            Happy New Year
+          </h1>
+
+          <h2 className="newyear-year">
+            2027 ❤️
+          </h2>
+
+          <div className="newyear-divider">
+            ✨ 💗 ✨
+          </div>
+
+          <h2 className="newyear-name">
+            My Dear PUSPA
+          </h2>
+
+          <div className="newyear-letter">
+
+            <p>
+              As another beautiful year begins, I just
+              want to remind you how special you are to me. ❤️
+            </p>
+
+            <p>
+              Thank you for being part of my journey
+              and making so many moments unforgettable.
+            </p>
+
+            <p>
+              I hope this new year brings you endless
+              happiness, beautiful memories, success
+              and everything your heart wishes for.
+            </p>
+
+            <p>
+              I don't know what the future holds, but
+              I hope we continue creating beautiful
+              memories together, sharing smiles and
+              supporting each other through every
+              chapter of life. 💕
+            </p>
+
+            <p>
+              May every day give you a new reason
+              to smile. Never stop dreaming and
+              always keep shining!
+            </p>
+
+            <h3>
+              Here's to 365 new days and countless
+              reasons to smile! ✨
+            </h3>
+
+            <h2>
+              Happy New Year, PUSPA! ❤️
+            </h2>
+
+            <p className="newyear-signature">
+              With lots of love ❤️
+            </p>
+
+            <p className="newyear-final">
+              Always keep smiling! 🌸
+            </p>
+
+          </div>
+
+          <button
+            className="newyear-home-button"
+            onClick={() => setPage("home")}
+          >
+            Back to Our Memories ❤️
+          </button>
+
+        </div>
+
+      )}
+
+      {newYearReady && (
+        <div className="newyear-confetti">
+          {Array.from({ length: 45 }).map((_, i) => (
+            <span
+              key={i}
+              style={{
+                left: `${(i * 31) % 100}%`,
+                animationDelay: `${(i % 10) * 0.3}s`,
+                animationDuration: `${3 + (i % 5)}s`,
+              }}
+            >
+              {["🎉", "✨", "💖", "🎊", "💕"][i % 5]}
+            </span>
+          ))}
+        </div>
+      )}
+
+    </main>
+  );
+}
+
+
   // =================================
   // MAKE A WISH PAGE
   // =================================
@@ -347,6 +539,7 @@ export default function App() {
           <p className="wish-footer-text">
             ✨ Every beautiful wish deserves a chance. ✨
           </p>
+
 
         </section>
 
@@ -543,6 +736,18 @@ export default function App() {
             }}
           >
             Make a Wish ✨
+          </button>
+
+          <button
+            type="button"
+            className="newyear-open-button"
+            onClick={() => {
+              setPage("newyear");
+              setNewYearCountdown(3);
+              setNewYearReady(false);
+            }}
+          >
+            🎆 New Year Surprise 2027 ❤️
           </button>
         </div>
 
